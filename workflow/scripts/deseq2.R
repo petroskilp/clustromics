@@ -50,6 +50,33 @@ if (length(contrast_config) == 2 && typeof(contrast_config) == "list") {
 # more complex contrast specification via list(c(), c()), see ?results docs of
 # the DESeq2 package and this tutorial (plus the linked seqanswers thread):
 # https://github.com/tavareshugo/tutorial_DESeq2_contrasts/blob/main/DESeq2_contrasts.md
+} else if (length(contrast_config) == 3 && typeof(contrast_config) == "list") {
+  if (
+    # check for existence contrast's variable_of_interest to
+    # provide useful error message
+    !(contrast_config[["variable_of_interest"]] %in%
+      names(snakemake@config[["diffexp"]][["variables_of_interest"]])
+    )
+  ) {
+      cli_abort(
+        c(
+                "config.yaml: All variable_of_interest entries under `diffexp: contrasts:`",
+          " " = "must also exist under `diffexp: variables_of_interest:`.",
+          "x" = "Could not find variable_of_interest: {contrast_config[['variable_of_interest']]}",
+          " " = "It was not among the `diffexp: variables_of_interest:`",
+          " " = "{names(snakemake@config[['diffexp']][['variables_of_interest']])}",
+          "i" = "Are there any typos in the contrasts' `variable_of_interest:` entries?"
+        )
+      )
+  }
+  contrast <- c(
+    contrast_config[["variable_of_interest"]],
+    contrast_config[["level_of_interest"]],
+    contrast_config[["base_level"]]
+  )
+# more complex contrast specification via list(c(), c()), see ?results docs of
+# the DESeq2 package and this tutorial (plus the linked seqanswers thread):
+# https://github.com/tavareshugo/tutorial_DESeq2_contrasts/blob/main/DESeq2_contrasts.md
 } else if (
     length(contrast_config) == 1 &&
     typeof(contrast_config) == "character"

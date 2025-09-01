@@ -47,6 +47,10 @@ def get_final_output():
             "results/diffexp/{contrast}.volcanoplot.svg",
             contrast=config["diffexp"]["contrasts"],
         ))
+        final_output.append(expand(
+            "results/diffexp/{contrast}.heatmap.png",
+            contrast=config["diffexp"]["contrasts"],
+        ))
         if config["pca"]["activate"]:
             # get all the variables to plot a PCA for
             pca_variables = list(config["diffexp"]["variables_of_interest"])

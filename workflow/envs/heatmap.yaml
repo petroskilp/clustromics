@@ -1,0 +1,22 @@
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+  - defaults
+
+dependencies:
+  - r-base =4.3          # Ajuste se necessário (ou deixe na versão desejada)
+  - bioconductor-deseq2 =1.42.0
+  - bioconductor-biocparallel
+  - bioconductor-biomart
+  - bioconductor-org.hs.eg.db   # <— this pulls org.Hs.eg.db
+  - bioconductor-annotationdbi
+  - r-tidyverse =2.0.0   # Inclui ggplot2, dplyr, stringr, etc.
+  - r-pheatmap =1.0.12
+  - r-ashr =2.2_63
+  - r-kernsmooth =2.23-24
+  - r-ggplot2
+  - r-ggrepel
+  - r-svglite
+  - r-devtools
+  - r-cli

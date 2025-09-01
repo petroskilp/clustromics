@@ -107,14 +107,29 @@ rule volcano:
         "results/deseq2/all.rds",
     output:
         report("results/diffexp/{contrast}.volcanoplot.svg", "../report/volcanoplot.rst"),
+        report("results/diffexp/{contrast}_labeled.volcanoplot.svg", "../report/volcanoplot.rst"),
     params:
         contrast=get_contrast,
     conda:
-        "../envs/deseq2.yaml"
+        "../envs/volcano.yaml"
     log:
         "logs/{contrast}.volcanoplot.log",
     script:
         "../scripts/plot-volcano.R"
+
+rule heatmap2:
+    input:
+        "results/deseq2/all.rds",
+    output:
+        report("results/diffexp/{contrast}.heatmap.png", "../report/heatmap.rst"),
+    params:
+        contrast=get_contrast,
+    conda:
+        "../envs/heatmap.yaml"
+    log:
+        "logs/{contrast}.heatmap.log",
+    script:
+        "../scripts/plot-heatmap2.R"
 
 
 rule deseq2:

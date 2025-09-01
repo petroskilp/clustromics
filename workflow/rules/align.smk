@@ -11,7 +11,7 @@ rule align:
     params:
         idx=lambda wc, input: input.index,
         extra=lambda wc, input: f'--outSAMtype BAM SortedByCoordinate --quantMode GeneCounts --sjdbGTFfile {input.gtf} {config["params"]["star"]}',
-    threads: 30
+    threads: 60
     wrapper:
         "v7.0.0/bio/star/align"
 
@@ -24,6 +24,6 @@ rule samtools_index:
         "logs/samtools_index/{sample}_{unit}.log",
     params:
         extra="",  # optional params string
-    threads: 30  # This value - 1 will be sent to -@
+    threads: 60  # This value - 1 will be sent to -@
     wrapper:
         "v7.0.0/bio/samtools/index"

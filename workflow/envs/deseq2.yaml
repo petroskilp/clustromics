@@ -12,3 +12,4 @@ dependencies:
   - r-tidyverse =2.0.0
   - r-devtools
   - r-ggrepel
+  - r-svglite
